@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Cozy Etsy Shop</title>
+<style>
+  body { font-family: 'Helvetica', sans-serif; background: #f9f6f2; margin: 0; padding: 0; color: #333; }
+  header { background: #ffe5b4; padding: 2rem; text-align: center; }
+  header h1 { margin: 0; font-size: 2.2rem; color: #5a3e36; letter-spacing: 1px; }
+  header p { margin-top: 0.5rem; font-size: 1rem; color: #7a5a4d; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; padding: 2rem; }
+  .product-card { background: #fff; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+  .product-card img { width: 100%; height: 260px; object-fit: cover; border-bottom: 1px solid #eee; }
+  .product-info { padding: 1.2rem; }
+  .product-info h2 { font-size: 1.15rem; margin: 0 0 0.5rem; color: #5a3e36; line-height: 1.3; }
+  .product-info p { margin: 0.3rem 0; font-size: 0.95rem; color: #555; }
+  .product-info a { display: inline-block; margin-top: 0.7rem; padding: 0.55rem 1.2rem; background: #5a3e36; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.25s; }
+  .product-info a:hover { background: #a67c52; }
+  .highlight { color: #a67c52; font-weight: bold; }
+  footer { text-align: center; padding: 1.2rem; background: #ffe5b4; font-size: 0.9rem; color: #5a3e36; }
+  @media (max-width: 500px) { header h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Soft Cozy Etsy Shop</h1>
+  <p>Beautiful printable art for every corner of your home</p>
+</header>
+<main class="products" id="products"></main>
+<footer>
+  &copy; 2025 Soft Cozy Etsy Shop • All rights reserved
+</footer>
+<script>
+const PRODUCTS = [
+  { title: "Boho Floral Wall Art Printable – Abstract Botanical Poster in Earth Tones", price: "50 SEK", image: "https://i.etsystatic.com/31489071/r/il/3b1c5d/5100135279/il_794xN.5100135279_2b1z.jpg", etsy: "https://www.etsy.com/se-en/listing/4349020565/boho-floral-wall-art-printable-abstract" },
+  { title: "Santorini Greece Wall Art – Minimalist Coastal Poster – Aegean Sea Travel Print", price: "50 SEK", image: "https://i.etsystatic.com/31489071/r/il/abcd12/5100135300/il_794xN.5100135300_abcd.jpg", etsy: "https://www.etsy.com/se-en/listing/4310037973/santorini-greece-wall-art-minimalist" },
+  { title: "Enchanting Garden Path Print – Lanterns & Stone Pathway", price: "50 SEK", image: "https://i.etsystatic.com/31489071/r/il/0a1b2c/5100135280/il_794xN.5100135280_abcd.jpg", etsy: "https://www.etsy.com/se-en/listing/4320191064/enchanting-garden-path-print-lanterns" },
+  { title: "Botanical Wall Art Printable – Sage Green Minimalist Poster", price: "50 SEK", image: "https://i.etsystatic.com/31489071/r/il/123abc/5100135311/il_794xN.5100135311_abcd.jpg", etsy: "https://www.etsy.com/se-en/listing/4346191956/botanical-wall-art-printable-sage-green" },
+  { title: "Misty Mountain Meadow Print – Foggy Forest Landscape", price: "50 SEK", image: "https://i.etsystatic.com/31489071/r/il/456def/5100135322/il_794xN.5100135322_abcd.jpg", etsy: "https://www.etsy.com/se-en/listing/4343864889/misty-mountain-meadow-print-foggy-forest" },
+  { title: "Moon Phase Wall Art – She Rises With The Moon (Print-on-Demand)", price: "Varies 400-700 SEK", image: "https://i.etsystatic.com/31489071/r/il/901vwx/5100135477/il_794xN.5100135477_abcd.jpg", etsy: "https://www.etsy.com/se-en/listing/4350771803/moon-phase-wall-art-she-rises-with-the", note: "Price depends on size chosen" }
+];
+
+const container = document.getElementById('products');
+PRODUCTS.forEach(product => {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <img src="${product.image}" alt="${product.title}">
+    <div class="product-info">
+      <h2>${product.title}</h2>
+      <p>Price: <span class="highlight">${product.price}</span></p>
+      ${product.note ? `<p><em>${product.note}</em></p>` : ''}
+      <a href="${product.etsy}" target="_blank" rel="noopener noreferrer">View on Etsy</a>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+// Updated live GitHub Pages URL
+const liveURL = `https://SoftCozyEtsy.github.io/soft-cozy-etsy/`;
+console.log(`Your shop is live at: ${liveURL}`);
+alert(`Your shop is live at: ${liveURL}`);
+</script>
+</body>
+</html>
